@@ -1,0 +1,130 @@
+{
+    "logo": {
+        "source": "harmonyos",
+        "type": "auto",
+        "padding": {
+            "top": 2,
+            "left": 3
+        }
+    },
+    "display": {
+        "separator": " ",
+        "constants": [
+            "\u001b[38;2;82;119;195m\u001B[1m",    // {$1}
+            "\u001b[38;2;92;130;200m\u001B[1m",   // {$2}
+            "\u001b[38;2;102;141;205m\u001B[1m",  // {$3}
+            "\u001b[38;2;112;152;210m\u001B[1m",  // {$4}
+            "\u001b[38;2;121;163;215m\u001B[1m",  // {$5}
+            "\u001b[38;2;125;174;221m\u001B[1m",  // {$6}
+            "\u001b[38;2;126;181;224m\u001B[1m",  // {$7}
+            "\u001b[38;2;126;184;226m\u001B[1m",  // {$8}
+            "\u001b[38;2;126;187;227m\u001B[1m",  // {$9}
+            "\u001b[38;2;126;186;228m\u001B[1m",  // {$10}
+            "┌──────",                            // {$11}
+            "───────",                            // {$12}
+            "──────┐"                             // {$13}
+        ],
+        "percent": {
+            "type": 9,         // 1=number, 2=bar, 3=both, 9=colored number
+            "color": {
+                "green": "#51bcfe",
+                "yellow": "#abff4a",
+                "red": "#ff8f45"
+            }
+        }
+    },
+    "modules": [
+        "break",
+        {
+            "type": "custom",
+            "format": "{$1}{$11}{$2}{$12}{$3}{$12}{$4}{$12}{$5}{$12}{$6}{$12}{$7}{$12}{$8}{$12}{$9}{$12}{$10}{$13}"
+        },
+        {
+            "type": "host",
+            "key": "{$1}├ PC        "
+        },
+        {
+            "type": "board",
+            "key": "{$2}├ Board     "
+},
+        {
+            "type": "cpu",
+            "key": "{$3}├ CPU       "
+        },
+        {
+            "type": "gpu",
+            "key": "{$4}├ GPU       "
+        },
+        {
+            "type": "battery",
+            "key": "{$6}├ Battery   ",
+            "percent": {
+                "type": 3,
+                "green": 30,
+                "yellow": 70
+            }
+        },
+        {
+            "type": "memory",
+            "key": "{$7}├ Memory    ",
+            "percent": {
+                "type": 3,
+                "green": 30,
+                "yellow": 70
+            }
+        },
+        {
+            "type": "disk",
+            "key": "{$10}└ Home      ",
+            "folders": [
+                "/home"
+            ],
+            "percent": {
+                "type": 3,
+                "green": 30,
+                "yellow": 70
+            }
+        },
+        {
+            "type": "custom",
+            "format": "{$10}{$11}{$9}{$12}{$8}{$12}{$7}{$12}{$6}{$12}{$5}{$12}{$4}{$12}{$3}{$12}{$2}{$12}{$1}{$13}"
+        },
+        {
+            "type": "os",
+            "key": "{$10}├ Distro    ",
+            "format": "{name} x86_64 (Systemd)"
+  },
+        {
+            "type": "kernel",
+            "key": "{$10}├ Kernel    "
+        },
+        {
+            "type": "bios",
+            "key": "{$9}├ BIOS      "
+        },
+        {
+            "type": "disk",
+            "folders": "/",
+            "key": "{$8}├ OS Age    ",
+            "format": "{create-time:10} ({days} days)"
+        },
+        {
+            "type": "shell",
+            "key": "{$8}├ Shell     "
+        },
+        {
+            "type": "de",
+            "key": "{$5}├ Desktop   "
+        },
+        {
+            "type": "wm",
+            "key": "{$3}└ Window    "
+        },
+        {
+            "type": "bluetooth",
+            "key": "{$1}├ Bluetooth ",
+            "format": "{1} - {4}"
+        },
+       ]
+}
+
